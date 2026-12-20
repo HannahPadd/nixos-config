@@ -57,32 +57,41 @@
       nixos-hardware,
       ...
     }:
-    {
-      # Please replace my-nixos with your hostname
-      nixosConfigurations = {
-        framework-hannah = nixpkgs.lib.nixosSystem {
-
+    let
+      mkSystem =
+        {
+          hostModules,
+          homeModules ? [ ],
+        }:
+        nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
-            nixos-hardware.nixosModules.framework-16-amd-ai-300-series
-            # Import the previous configuration.nix we used,
-            # so the old configuration file still takes effect
-            ./configuration.nix
-            # make home-manager as a module of nixos
-            # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
+            ./modules/common.nix
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.extraSpecialArgs = { inherit inputs; };
-              home-manager.users.hannah = {
-                imports = [
-                  ./home.nix
-                  plasma-manager.homeModules.plasma-manager
-                ];
-              };
+              home-manager.users.hannah.imports = [ ./home.nix ] ++ homeModules;
             }
+          ]
+          ++ hostModules;
+        };
+    in
+    {
+      nixosConfigurations = {
+        framework-hannah = mkSystem {
+          hostModules = [
+            nixos-hardware.nixosModules.framework-16-amd-ai-300-series
+            ./hosts/framework/default.nix
           ];
+          homeModules = [
+            plasma-manager.homeModules.plasma-manager
+            ./plasma.nix
+          ];
+        };
+        desktop-hannah = mkSystem {
+          hostModules = [ ./hosts/desktop/default.nix ];
         };
       };
     };

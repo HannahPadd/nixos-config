@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, inputs, osConfig, ... }:
 
 
 let
@@ -22,7 +22,6 @@ in
   imports = [
     (modules + /shell.nix)
     (modules + "/quickshell.nix")
-    ./plasma.nix
   ];
 
   home.username = "hannah";
@@ -48,7 +47,6 @@ in
 
   # Packages that should be installed to the user profile.
   home.packages = with pkgs; [
-kdePackages.partitionmanager
     chromium
     oh-my-zsh
     nerd-fonts.jetbrains-mono 
@@ -71,17 +69,8 @@ kdePackages.partitionmanager
     httpie
     httpie-desktop
 
-    ##These are boken right now :(
-    #inputs.kwin-effects-glass.packages.${pkgs.stdenv.hostPlatform.system}.default # for KDE Wayland
-    #inputs.kwin-effects-glass.packages.${pkgs.stdenv.hostPlatform.system}.x11 # for KDE X11
-    inputs.nixos-splash-plasma6.packages.${pkgs.stdenv.hostPlatform.system}.default
-
     nixfmt
 
-    libsForQt5.qtstyleplugin-kvantum
-    kdePackages.qtstyleplugin-kvantum
-    kdePackages.krdc
-    catppuccin-kvantum
     prismlauncher
     itgmania
 
@@ -156,6 +145,13 @@ kdePackages.partitionmanager
 
     libreoffice
     screen
+  ] ++ pkgs.lib.optionals osConfig.services.desktopManager.plasma6.enable [
+    kdePackages.partitionmanager
+    inputs.nixos-splash-plasma6.packages.${pkgs.stdenv.hostPlatform.system}.default
+    libsForQt5.qtstyleplugin-kvantum
+    kdePackages.qtstyleplugin-kvantum
+    kdePackages.krdc
+    catppuccin-kvantum
   ];
 
   programs.git = {
@@ -197,7 +193,7 @@ kdePackages.partitionmanager
         semantic_escape_chars = ",│`|:\"' ()[]{}<>\t";
         save_to_clipboard = true;
       };
-      window.opacity = 0.0;
+      window.opacity = 1.0;
       window.blur = true;
       window.dimensions = {
         lines = 35;
