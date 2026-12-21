@@ -145,13 +145,6 @@ in
 
     libreoffice
     screen
-  ] ++ pkgs.lib.optionals osConfig.services.desktopManager.plasma6.enable [
-    kdePackages.partitionmanager
-    inputs.nixos-splash-plasma6.packages.${pkgs.stdenv.hostPlatform.system}.default
-    libsForQt5.qtstyleplugin-kvantum
-    kdePackages.qtstyleplugin-kvantum
-    kdePackages.krdc
-    catppuccin-kvantum
   ];
 
   programs.git = {

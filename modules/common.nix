@@ -188,8 +188,10 @@
     wineWow64Packages.waylandFull
     slimevr
     wireguard-tools
-  ] ++ lib.optionals config.services.desktopManager.gnome.enable [
-    gnome-tweaks
+    easyeffects
+    vintagestory
+    protonmail-desktop
+    proton-vpn
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

@@ -92,6 +92,21 @@
         };
         desktop-hannah = mkSystem {
           hostModules = [ ./hosts/desktop/default.nix ];
+          homeModules = [ ./gnome.nix ];
+        };
+      };
+
+      homeConfigurations = {
+        desktop-hannah = home-manager.lib.homeManagerConfiguration {
+          pkgs = import nixpkgs {
+            system = "x86_64-linux";
+            config.allowUnfree = true;
+          };
+          extraSpecialArgs = { inherit inputs; };
+          modules = [
+            ./home.nix
+            ./gnome.nix
+          ];
         };
       };
     };

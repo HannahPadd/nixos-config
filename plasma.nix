@@ -1,4 +1,14 @@
+{ pkgs, inputs, ... }:
 {
+  home.packages = with pkgs; [
+    kdePackages.partitionmanager
+    inputs.nixos-splash-plasma6.packages.${pkgs.stdenv.hostPlatform.system}.default
+    libsForQt5.qtstyleplugin-kvantum
+    kdePackages.qtstyleplugin-kvantum
+    kdePackages.krdc
+    catppuccin-kvantum
+  ];
+
   programs.plasma = {
     enable = true;
     shortcuts = {
