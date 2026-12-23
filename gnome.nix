@@ -6,6 +6,7 @@
     gnome-themes-extra
     gtk-engine-murrine
     gnomeExtensions.status-tray
+    rhythmbox
   ];
 
   dconf.settings = {
