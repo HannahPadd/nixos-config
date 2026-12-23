@@ -87,12 +87,12 @@
           ];
           homeModules = [
             plasma-manager.homeModules.plasma-manager
-            ./plasma.nix
+            ./home-modules/plasma.nix
           ];
         };
         desktop-hannah = mkSystem {
           hostModules = [ ./hosts/desktop/default.nix ];
-          homeModules = [ ./gnome.nix ];
+          homeModules = [ ./home-modules/gnome.nix ];
         };
       };
 
@@ -105,7 +105,7 @@
           extraSpecialArgs = { inherit inputs; };
           modules = [
             ./home.nix
-            ./gnome.nix
+            ./home-modules/gnome.nix
           ];
         };
       };

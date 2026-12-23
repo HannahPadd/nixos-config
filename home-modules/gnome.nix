@@ -1,10 +1,9 @@
-{ pkgs, ... }:
-{
+{ lib, osConfig ? null, pkgs, ... }:
+lib.mkIf (osConfig == null || (osConfig.services.desktopManager.gnome.enable or false)) {
   home.packages = with pkgs; [
     gnome-tweaks
     orchis-theme
     gnome-themes-extra
-    gtk-engine-murrine
     gnomeExtensions.status-tray
     rhythmbox
   ];

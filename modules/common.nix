@@ -97,10 +97,7 @@
     #media-session.enable = true;
   };
 
-  services.udev.packages = with pkgs; [
-    segger-jlink
-    nrf-command-line-tools
-  ];
+
 
   services.udev.extraRules = ''
     ## SlimeVR
@@ -169,29 +166,14 @@
   nixpkgs.config.segger-jlink.acceptLicense = true;
   nixpkgs.config.permittedInsecurePackages = [
     "docker-28.5.2"
-    "segger-jlink-qt4-874"
+    "segger-jlink-qt4-970"
   ];
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    segger-jlink
-    nrf-command-line-tools
-    git
-    gh
-    steam
-    gamescope-wsi
-    protonup-qt
+
     ntfs3g
-    wineWow64Packages.stable
-    winetricks
-    wineWow64Packages.waylandFull
-    slimevr
-    wireguard-tools
-    easyeffects
-    vintagestory
-    protonmail-desktop
-    proton-vpn
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -222,7 +204,7 @@
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
   services.flatpak.enable = true;
-  services.hardware.bolt.enable = true;
+
 
   services.wivrn = {
     enable = true;

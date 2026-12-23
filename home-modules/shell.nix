@@ -1,5 +1,9 @@
-{ config, pkgs, ... }:
-
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs.bash.enable = true;
 
@@ -30,4 +34,43 @@
     plugins = [
     ];
   };
+
+  home.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono 
+    fastfetch
+    nixfmt
+    neovim
+    tmux
+    vim
+    wget
+    hyfetch
+    zip
+    xz
+    unzip
+    p7zip
+    cowsay
+    file
+    which
+    tree
+    gnused
+    gnutar
+    gawk
+    zstd
+    gnupg
+    nix-output-monitor
+    glow
+    btop  
+    iotop 
+    iftop
+    strace
+    ltrace
+    lsof 
+    sysstat
+    lm_sensors 
+    ethtool
+    pciutils 
+    usbutils 
+    direnv
+    screen
+  ];
 }
