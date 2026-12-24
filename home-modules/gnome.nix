@@ -24,6 +24,7 @@ lib.mkIf (osConfig == null || (osConfig.services.desktopManager.gnome.enable or 
       cursor-size = 24;
       font-name = "Adwaita Sans 11";
       gtk-theme = "Adwaita";
+      icon-theme = "Adwaita";
       monospace-font-name = "Adwaita Mono 11";
       show-battery-percentage = true;
     };
