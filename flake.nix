@@ -62,9 +62,10 @@
         {
           hostModules,
           homeModules ? [ ],
+          desktopEnvironment ? "gnome",
         }:
         nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
+          specialArgs = { inherit inputs desktopEnvironment; };
           modules = [
             ./modules/common.nix
             home-manager.nixosModules.home-manager
@@ -80,16 +81,25 @@
     in
     {
       nixosConfigurations = {
-        framework-hannah = mkSystem {
-          hostModules = [
-            nixos-hardware.nixosModules.framework-16-amd-ai-300-series
-            ./hosts/framework/default.nix
-          ];
-          homeModules = [
-            plasma-manager.homeModules.plasma-manager
-            ./home-modules/plasma.nix
-          ];
-        };
+        framework-hannah =
+          let
+            desktopEnvironment = "gnome";
+          in
+          mkSystem {
+            inherit desktopEnvironment;
+            hostModules = [
+              nixos-hardware.nixosModules.framework-16-amd-ai-300-series
+              ./hosts/framework/default.nix
+            ];
+            homeModules =
+              if desktopEnvironment == "plasma" then
+                [
+                  plasma-manager.homeModules.plasma-manager
+                  ./home-modules/plasma.nix
+                ]
+              else
+                [ ./home-modules/gnome.nix ];
+          };
         desktop-hannah = mkSystem {
           hostModules = [ ./hosts/desktop/default.nix ];
           homeModules = [ ./home-modules/gnome.nix ];
