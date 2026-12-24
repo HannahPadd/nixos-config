@@ -86,8 +86,7 @@
             ./hosts/framework/default.nix
           ];
           homeModules = [
-            plasma-manager.homeModules.plasma-manager
-            ./home-modules/plasma.nix
+            ./home-modules/gnome.nix
           ];
         };
         desktop-hannah = mkSystem {
