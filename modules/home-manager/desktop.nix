@@ -40,6 +40,6 @@ in
     wireguard-tools
     easyeffects
     protonmail-desktop
-    proton-vpn
+    # proton-vpn
   ];
 }
