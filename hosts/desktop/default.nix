@@ -1,6 +1,9 @@
 { ... }:
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ./storage.nix
+  ];
 
   networking.hostName = "desktop-hannah";
   system.stateVersion = "26.11";
@@ -19,4 +22,5 @@
   ];
 
   programs.gamemode.enable = true;
+
 }
