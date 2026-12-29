@@ -21,14 +21,54 @@
     "nix-command"
     "flakes"
   ];
-  # Use the systemd-boot EFI boot loader.
-  boot.loader = {
-    grub = {
-      enable = true;
-      device = "nodev"; # "nodev" is used for UEFI
-      efiSupport = true;
+
+  boot = {
+    plymouth = {
+      enable = false;
+      #theme = "bgrt";
+      extraConfig = ''
+        [Daemon]
+        DeviceScale=2
+      '';
     };
-    efi.canTouchEfiVariables = true;
+
+    # # Enable "Silent boot"
+    # consoleLogLevel = 3;
+    # kernelParams = [
+    #   "quiet"
+    #   "splash"
+    #   "rd.udev.log_level=3"
+    #   "rd.systemd.show_status=auto"
+    # ];
+
+    # Hide the OS choice for bootloaders.
+    # It's still possible to open the bootloader list by pressing any key
+    # It will just not appear on screen unless a key is pressed
+    loader.timeout = 3;
+    loader = {
+      grub = {
+        enable = false;
+        device = "nodev"; # "nodev" is used for UEFI
+        efiSupport = true;
+        gfxmodeEfi = "1920x1080,auto";
+        gfxpayloadEfi = "keep";
+        extraConfig = ''
+          insmod usb
+          insmod usb_keyboard
+          insmod ehci
+          insmod ohci
+          insmod uhci
+          terminal_input usb_keyboard console
+        '';
+      };
+      limine = {
+        enable = true;
+        efiSupport = true;
+        maxGenerations = 10;
+        resolution = "1920x1080";
+      };
+      efi.canTouchEfiVariables = true;
+    };
   };
 
   # Use latest kernel.
@@ -196,7 +236,7 @@
     enable = true;
     openFirewall = true;
 
-    autoStart = true;
+    autoStart = false;
 
     package = (pkgs.wivrn.override { cudaSupport = true; });
   };
