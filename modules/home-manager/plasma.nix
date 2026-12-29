@@ -3,14 +3,17 @@
   osConfig,
   ...
 }:
+let
+  wallpaper = ./wallpapers/Xenia.png;
+in
 lib.mkIf osConfig.services.desktopManager.plasma6.enable {
   programs.plasma = {
     enable = true;
+    workspace.wallpaper = wallpaper;
     shortcuts = {
       ActivityManager.switch-to-activity-dd2dae69-9f9b-44ef-8e67-08b2fbcf29e0 = [ ];
       "KDE Keyboard Layout Switcher"."Switch to Last-Used Keyboard Layout" = "Meta+Alt+L";
       "KDE Keyboard Layout Switcher"."Switch to Next Keyboard Layout" = "Meta+Alt+K";
-      kaccess."Toggle Screen Reader On and Off" = "Meta+Alt+S";
       kmix.decrease_microphone_volume = "Microphone Volume Down";
       kmix.decrease_volume = "Volume Down";
       kmix.decrease_volume_small = "Shift+Volume Down";
@@ -22,10 +25,11 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
         "Meta+Volume Mute"
       ];
       kmix.mute = "Volume Mute";
+      kmix.push_to_talk = [ ];
       ksmserver."Halt Without Confirmation" = [ ];
       ksmserver."Lock Session" = [
-        "Meta+L"
         "Screensaver"
+        "Meta+L"
       ];
       ksmserver."Log Out" = "Ctrl+Alt+Del";
       ksmserver."Log Out Without Confirmation" = [ ];
@@ -40,14 +44,15 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       kwin."Edit Tiles" = "Meta+T";
       kwin.Expose = "Ctrl+F9";
       kwin.ExposeAll = [
-        "Ctrl+F10"
         "Launch (C)"
+        "Ctrl+F10"
       ];
       kwin.ExposeClass = "Ctrl+F7";
       kwin.ExposeClassCurrentDesktop = [ ];
       kwin."Grid View" = "Meta+G";
       kwin."Increase Opacity" = [ ];
       kwin."Kill Window" = "Meta+Ctrl+Esc";
+      kwin."Move Tablet to Next LogicalOutput" = [ ];
       kwin."Move Tablet to Next Output" = [ ];
       kwin.MoveMouseToCenter = "Meta+F6";
       kwin.MoveMouseToFocus = "Meta+F5";
@@ -79,6 +84,11 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       kwin."Switch to Desktop 19" = [ ];
       kwin."Switch to Desktop 2" = "Ctrl+F2";
       kwin."Switch to Desktop 20" = [ ];
+      kwin."Switch to Desktop 21" = [ ];
+      kwin."Switch to Desktop 22" = [ ];
+      kwin."Switch to Desktop 23" = [ ];
+      kwin."Switch to Desktop 24" = [ ];
+      kwin."Switch to Desktop 25" = [ ];
       kwin."Switch to Desktop 3" = "Ctrl+F3";
       kwin."Switch to Desktop 4" = "Ctrl+F4";
       kwin."Switch to Desktop 5" = [ ];
@@ -103,24 +113,25 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       kwin."Switch to Screen to the Left" = [ ];
       kwin."Switch to Screen to the Right" = [ ];
       kwin."Toggle Night Color" = [ ];
+      kwin."Toggle Show Compositing" = [ ];
       kwin."Toggle Window Raise/Lower" = [ ];
       kwin."Walk Through Windows" = [
-        "Meta+Tab"
         "Alt+Tab"
+        "Meta+Tab"
       ];
       kwin."Walk Through Windows (Reverse)" = [
-        "Meta+Shift+Tab"
         "Alt+Shift+Tab"
+        "Meta+Shift+Tab"
       ];
       kwin."Walk Through Windows Alternative" = [ ];
       kwin."Walk Through Windows Alternative (Reverse)" = [ ];
       kwin."Walk Through Windows of Current Application" = [
-        "Meta+`"
         "Alt+`"
+        "Meta+`"
       ];
       kwin."Walk Through Windows of Current Application (Reverse)" = [
-        "Meta+~"
         "Alt+~"
+        "Meta+~"
       ];
       kwin."Walk Through Windows of Current Application Alternative" = [ ];
       kwin."Walk Through Windows of Current Application Alternative (Reverse)" = [ ];
@@ -166,6 +177,7 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       kwin."Window Quick Tile Top Right" = [ ];
       kwin."Window Raise" = [ ];
       kwin."Window Resize" = [ ];
+      kwin."Window Restore" = "Meta+Backspace";
       kwin."Window Shrink Horizontal" = [ ];
       kwin."Window Shrink Vertical" = [ ];
       kwin."Window to Desktop 1" = [ ];
@@ -181,6 +193,11 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       kwin."Window to Desktop 19" = [ ];
       kwin."Window to Desktop 2" = [ ];
       kwin."Window to Desktop 20" = [ ];
+      kwin."Window to Desktop 21" = [ ];
+      kwin."Window to Desktop 22" = [ ];
+      kwin."Window to Desktop 23" = [ ];
+      kwin."Window to Desktop 24" = [ ];
+      kwin."Window to Desktop 25" = [ ];
       kwin."Window to Desktop 3" = [ ];
       kwin."Window to Desktop 4" = [ ];
       kwin."Window to Desktop 5" = [ ];
@@ -207,6 +224,37 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
         "Meta+="
       ];
       kwin.view_zoom_out = "Meta+-";
+      "kwin/$InverseAction"."Cycle Overview" = "Cycle Overview Opposite";
+      "kwin/$InverseAction"."Increase Opacity" = "Decrease Opacity";
+      "kwin/$InverseAction".MoveZoomDown = "MoveZoomUp";
+      "kwin/$InverseAction".MoveZoomLeft = "MoveZoomRight";
+      "kwin/$InverseAction"."Switch One Desktop Down" = "Switch One Desktop Up";
+      "kwin/$InverseAction"."Switch One Desktop to the Right" = "Switch One Desktop to the Left";
+      "kwin/$InverseAction"."Switch Window Right" = "Switch Window Left";
+      "kwin/$InverseAction"."Switch Window Up" = "Switch Window Down";
+      "kwin/$InverseAction"."Switch to Next Desktop" = "Switch to Previous Desktop";
+      "kwin/$InverseAction"."Switch to Next Screen" = "Switch to Previous Screen";
+      "kwin/$InverseAction"."Switch to Screen Above" = "Switch to Screen Below";
+      "kwin/$InverseAction"."Switch to Screen to the Left" = "Switch to Screen to the Right";
+      "kwin/$InverseAction"."Walk Through Windows" = "Walk Through Windows (Reverse)";
+      "kwin/$InverseAction"."Walk Through Windows Alternative (Reverse)" =
+        "Walk Through Windows Alternative";
+      "kwin/$InverseAction"."Walk Through Windows of Current Application (Reverse)" =
+        "Walk Through Windows of Current Application";
+      "kwin/$InverseAction"."Walk Through Windows of Current Application Alternative" =
+        "Walk Through Windows of Current Application Alternative (Reverse)";
+      "kwin/$InverseAction"."Window Grow Vertical" = "Window Shrink Vertical";
+      "kwin/$InverseAction"."Window Lower" = "Window Raise";
+      "kwin/$InverseAction"."Window One Desktop Up" = "Window One Desktop Down";
+      "kwin/$InverseAction"."Window One Desktop to the Right" = "Window One Desktop to the Left";
+      "kwin/$InverseAction"."Window One Screen Up" = "Window One Screen Down";
+      "kwin/$InverseAction"."Window One Screen to the Left" = "Window One Screen to the Right";
+      "kwin/$InverseAction"."Window Pack Right" = "Window Pack Left";
+      "kwin/$InverseAction"."Window Pack Up" = "Window Pack Down";
+      "kwin/$InverseAction"."Window Shrink Horizontal" = "Window Grow Horizontal";
+      "kwin/$InverseAction"."Window to Previous Desktop" = "Window to Next Desktop";
+      "kwin/$InverseAction"."Window to Previous Screen" = "Window to Next Screen";
+      "kwin/$InverseAction".view_zoom_in = "view_zoom_out";
       mediacontrol.mediavolumedown = [ ];
       mediacontrol.mediavolumeup = [ ];
       mediacontrol.nextmedia = "Media Next";
@@ -214,6 +262,10 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       mediacontrol.playmedia = [ ];
       mediacontrol.playpausemedia = "Media Play";
       mediacontrol.previousmedia = "Media Previous";
+      mediacontrol.seekbackwardmedia = "Media Rewind";
+      mediacontrol.seekbackwardmedialong = [ ];
+      mediacontrol.seekforwardmedia = "Media Fast Forward";
+      mediacontrol.seekforwardmedialong = [ ];
       mediacontrol.stopmedia = "Media Stop";
       org_kde_powerdevil."Decrease Keyboard Brightness" = "Keyboard Brightness Down";
       org_kde_powerdevil."Decrease Screen Brightness" = "Monitor Brightness Down";
@@ -236,6 +288,8 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
         "Meta"
         "Alt+F1"
       ];
+      plasmashell."activate next task manager entry" = "Meta+Ctrl+PgDown";
+      plasmashell."activate previous task manager entry" = "Meta+Ctrl+PgUp";
       plasmashell."activate task manager entry 1" = "Meta+1";
       plasmashell."activate task manager entry 10" = [ ];
       plasmashell."activate task manager entry 2" = "Meta+2";
@@ -246,6 +300,7 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       plasmashell."activate task manager entry 7" = "Meta+7";
       plasmashell."activate task manager entry 8" = "Meta+8";
       plasmashell."activate task manager entry 9" = "Meta+9";
+      plasmashell."clear history" = [ ];
       plasmashell.clear-history = [ ];
       plasmashell.clipboard_action = "Meta+Ctrl+X";
       plasmashell.cycle-panels = "Meta+Alt+P";
@@ -253,6 +308,8 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       plasmashell.cyclePrevAction = [ ];
       plasmashell.edit_clipboard = [ ];
       plasmashell."manage activities" = "Meta+Q";
+      plasmashell."move active task to left" = "Meta+Ctrl+Shift+PgUp";
+      plasmashell."move active task to right" = "Meta+Ctrl+Shift+PgDown";
       plasmashell."next activity" = "Meta+A";
       plasmashell."previous activity" = "Meta+Shift+A";
       plasmashell.repeat_action = [ ];
@@ -272,7 +329,6 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       dolphinrc."KFileDialog Settings"."Places Icons Auto-resize" = false;
       dolphinrc."KFileDialog Settings"."Places Icons Static Size" = 22;
       kactivitymanagerdrc.activities.dd2dae69-9f9b-44ef-8e67-08b2fbcf29e0 = "Default";
-      kactivitymanagerdrc.main.currentActivity = "dd2dae69-9f9b-44ef-8e67-08b2fbcf29e0";
       katerc.General."Days Meta Infos" = 30;
       katerc.General."Save Meta Infos" = true;
       katerc.General."Show Full Path in Title" = false;
@@ -293,6 +349,8 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       kded5rc.Module-device_automounter.autoload = false;
       kdeglobals.General.AccentColor = "146,110,228";
       kdeglobals.General.LastUsedCustomAccentColor = "146,110,228";
+      kdeglobals.KDE.contrast = 4;
+      kdeglobals.KDE.frameContrast = 0.2;
       kdeglobals.WM.activeBackground = "39,44,49";
       kdeglobals.WM.activeBlend = "252,252,252";
       kdeglobals.WM.activeForeground = "252,252,252";
@@ -300,6 +358,10 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       kdeglobals.WM.inactiveBlend = "161,169,177";
       kdeglobals.WM.inactiveForeground = "161,169,177";
       ksplashrc.KSplash.Theme = "NixOS-Splash-Plasma6";
+      kuriikwsfilterrc.General.EnableWebShortcuts = true;
+      kuriikwsfilterrc.General.KeywordDelimiter = ":";
+      kuriikwsfilterrc.General.PreferredWebShortcuts = "";
+      kuriikwsfilterrc.General.UsePreferredWebShortcutsOnly = false;
       kwalletrc.Wallet."First Use" = false;
       kwinrc.Desktops.Id_1 = "1dbf1322-8d5d-4841-8059-b7095ed8e0c8";
       kwinrc.Desktops.Number = 1;
@@ -309,18 +371,24 @@ lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       kwinrc.Effect-blurplus.RefractionStrength = 14;
       kwinrc.Plugins.blurEnabled = true;
       kwinrc.Plugins.glassEnabled = true;
-      kwinrc.Tiling.padding = 4;
+      kwinrc."Tiling/1dbf1322-8d5d-4841-8059-b7095ed8e0c8/12c20cdc-b538-48b8-bd3b-6729543b6cad".padding =
+        4;
+      kwinrc."Tiling/1dbf1322-8d5d-4841-8059-b7095ed8e0c8/12c20cdc-b538-48b8-bd3b-6729543b6cad".tiles =
+        "{\"layoutDirection\":\"horizontal\",\"tiles\":[{\"width\":0.25},{\"width\":0.5},{\"width\":0.25}]}";
       kwinrc."Tiling/1dbf1322-8d5d-4841-8059-b7095ed8e0c8/38b3b77a-1967-4019-b48b-770f780952a9".tiles =
         "{\"layoutDirection\":\"horizontal\",\"tiles\":[{\"width\":0.25},{\"width\":0.5},{\"width\":0.25}]}";
       kwinrc."Tiling/1dbf1322-8d5d-4841-8059-b7095ed8e0c8/5287d873-34a6-48e8-8a8b-ca8df5c6ffe8".tiles =
         "{\"layoutDirection\":\"horizontal\",\"tiles\":[{\"width\":0.25},{\"width\":0.5},{\"width\":0.25}]}";
       kwinrc."Tiling/1dbf1322-8d5d-4841-8059-b7095ed8e0c8/7df3d9a1-82f7-44d9-b005-ff2859aaadd4".tiles =
         "{\"layoutDirection\":\"horizontal\",\"tiles\":[{\"width\":0.25},{\"width\":0.5},{\"width\":0.25}]}";
-      kwinrc.Xwayland.Scale = 1.25;
+      kwinrc.Xwayland.Scale = 1.7;
       plasma-localerc.Formats.LANG = "en_US.UTF-8";
-      plasmarc.Theme.name = "breeze_transparent_dark";
+      plasmarc.Theme.name = "breeze_dark";
       spectaclerc.ImageSave.translatedScreenshotsFolder = "Screenshots";
       spectaclerc.VideoSave.translatedScreencastsFolder = "Screencasts";
+    };
+    dataFile = {
+
     };
   };
 }

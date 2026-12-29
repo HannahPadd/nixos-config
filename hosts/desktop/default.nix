@@ -5,8 +5,8 @@
   networking.hostName = "desktop-hannah";
   system.stateVersion = "26.11";
 
-  gnome.enable = true;
-  plasma.enable = false;
+  gnome.enable = false;
+  plasma.enable = true;
 
   hardware.graphics = {
     enable = true;
