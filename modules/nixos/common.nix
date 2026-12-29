@@ -10,9 +10,26 @@
 }:
 
 {
+  nix = {
+    settings = {
+      max-jobs = 8;
+      cores = 12;
+    };
+  };
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader = {
+    grub = {
+      enable = true;
+      device = "nodev"; # "nodev" is used for UEFI
+      efiSupport = true;
+    };
+    efi.canTouchEfiVariables = true;
+  };
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -31,18 +48,6 @@
   */
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  nix = {
-    settings = {
-      max-jobs = 8;
-      cores = 12;
-    };
-  };
-
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -97,8 +102,6 @@
     #media-session.enable = true;
   };
 
-
-
   services.udev.extraRules = ''
     ## SlimeVR
     # USB parent device
@@ -110,21 +113,6 @@
     # Serial interface (this applies directly to /dev/ttyACM0)
     SUBSYSTEM=="tty", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="7690", MODE="0666", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
   '';
-
-  users.users.hannah = {
-    isNormalUser = true;
-    description = "Hannah Lynn Lindrob";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-      "audio"
-      "dialout"
-      "plugdev"
-      "docker"
-      "uucp"
-    ];
-    shell = pkgs.zsh;
-  };
 
   # I hate this, why won't nrf debugging just work :(
   programs.nix-ld.enable = true;
@@ -157,7 +145,6 @@
       swtpm.enable = true; # Enables TPM emulator
     };
   };
-  users.groups.libvirtd.members = [ "hannah" ];
 
   virtualisation.docker.enable = true;
 
@@ -204,7 +191,6 @@
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
   services.flatpak.enable = true;
-
 
   services.wivrn = {
     enable = true;

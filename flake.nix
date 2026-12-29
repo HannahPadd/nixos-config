@@ -58,66 +58,33 @@
       ...
     }:
     let
-      mkSystem =
-        {
-          hostModules,
-          homeModules ? [ ],
-          desktopEnvironment ? "gnome",
-        }:
+      homeManagerSettings = {
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+          extraSpecialArgs = { inherit inputs; };
+          sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
+        };
+      };
+      mkHost =
+        hostModules:
         nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs desktopEnvironment; };
+          specialArgs = { inherit inputs; };
           modules = [
-            ./modules/common.nix
+            ./modules/nixos/modules.nix
             home-manager.nixosModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit inputs; };
-              home-manager.users.hannah.imports = [ ./home.nix ] ++ homeModules;
-            }
+            homeManagerSettings
           ]
           ++ hostModules;
         };
     in
     {
       nixosConfigurations = {
-        framework-hannah =
-          let
-            desktopEnvironment = "gnome";
-          in
-          mkSystem {
-            inherit desktopEnvironment;
-            hostModules = [
-              nixos-hardware.nixosModules.framework-16-amd-ai-300-series
-              ./hosts/framework/default.nix
-            ];
-            homeModules =
-              if desktopEnvironment == "plasma" then
-                [
-                  plasma-manager.homeModules.plasma-manager
-                  ./home-modules/plasma.nix
-                ]
-              else
-                [ ./home-modules/gnome.nix ];
-          };
-        desktop-hannah = mkSystem {
-          hostModules = [ ./hosts/desktop/default.nix ];
-          homeModules = [ ./home-modules/gnome.nix ];
-        };
-      };
-
-      homeConfigurations = {
-        desktop-hannah = home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs {
-            system = "x86_64-linux";
-            config.allowUnfree = true;
-          };
-          extraSpecialArgs = { inherit inputs; };
-          modules = [
-            ./home.nix
-            ./home-modules/gnome.nix
-          ];
-        };
+        desktop-hannah = mkHost [ ./hosts/desktop ];
+        framework-hannah = mkHost [
+          ./hosts/framework
+          nixos-hardware.nixosModules.framework-16-amd-ai-300-series
+        ];
       };
     };
 }

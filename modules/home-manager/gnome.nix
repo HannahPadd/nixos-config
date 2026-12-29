@@ -1,31 +1,16 @@
-{ lib, osConfig ? null, pkgs, ... }:
-lib.mkIf (osConfig == null || (osConfig.services.desktopManager.gnome.enable or false)) {
-  home.packages = with pkgs; [
-    adwaita-fonts
-    gnome-tweaks
-    gnome-themes-extra
-    orchis-theme
-    gnomeExtensions.dash-to-dock
-    gnomeExtensions.status-tray
-    rhythmbox
-  ];
+{
+  lib,
+  osConfig,
+  pkgs,
+  ...
+}:
+lib.mkIf osConfig.services.desktopManager.gnome.enable {
+  home.packages = [ pkgs.rhythmbox ];
 
   dconf.settings = {
-    "org/gnome/shell" = {
-      enabled-extensions = [
-        "dash-to-dock@micxgx.gmail.com"
-        "status-tray@keithvassallo.com"
-      ];
-    };
-
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
-      cursor-theme = "Adwaita";
-      cursor-size = 24;
-      font-name = "Adwaita Sans 11";
-      gtk-theme = "Adwaita";
-      icon-theme = "Adwaita";
-      monospace-font-name = "Adwaita Mono 11";
+      gtk-theme = "Orchis-Dark";
       show-battery-percentage = true;
     };
 

@@ -5,7 +5,13 @@
   networking.hostName = "framework-hannah";
   system.stateVersion = "25.11";
 
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  gnome.enable = true;
+  plasma.enable = false;
+
+  home-manager.users.hannah.imports = [
+    ../../modules/home-manager/users/hannah.nix
+    ./home.nix
+  ];
+
   services.hardware.bolt.enable = true;
 }
