@@ -1,4 +1,4 @@
-{ ... }:
+{ desktopEnvironment, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
