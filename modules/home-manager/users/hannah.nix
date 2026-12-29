@@ -3,7 +3,6 @@
 {
   imports = [
     ../shell.nix
-    ../quickshell.nix
     ../desktop.nix
     ../dev.nix
     ../gnome.nix
