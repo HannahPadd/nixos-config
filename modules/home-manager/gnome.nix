@@ -18,7 +18,12 @@ lib.mkIf osConfig.services.desktopManager.gnome.enable {
     "org/gnome/desktop/interface" = {
       accent-color = "purple";
       color-scheme = "prefer-dark";
+      cursor-theme = "Adwaita";
+      document-font-name = "Adwaita Sans 11";
+      font-name = "Adwaita Sans 11";
+      gtk-icon-theme = "Adwaita";
       gtk-theme = "Orchis-Dark";
+      monospace-font-name = "Adwaita Mono 11";
       show-battery-percentage = true;
     };
 

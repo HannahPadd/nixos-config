@@ -208,11 +208,13 @@
     35903
     6969
     8266
+    8080
   ];
   networking.firewall.allowedUDPPorts = [
     2021
     5353
     6969
+    8080
     8266
     35903
     51820

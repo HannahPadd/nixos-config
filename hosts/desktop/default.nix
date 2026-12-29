@@ -8,8 +8,8 @@
   networking.hostName = "desktop-hannah";
   system.stateVersion = "26.11";
 
-  gnome.enable = false;
-  plasma.enable = true;
+  gnome.enable = true;
+  plasma.enable = false;
 
   hardware.graphics = {
     enable = true;
